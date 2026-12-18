@@ -37,7 +37,7 @@ body {
   height: auto;
 }
 
-.header-label, .availability, footer {
+.header-label, footer {
   color: #586174;
   font-size: 0.875rem;
 }
@@ -101,7 +101,8 @@ h2 {
   line-height: 1.7;
 }
 
-.tool button {
+.tool-link {
+  display: block;
   width: 100%;
   min-height: 3rem;
   margin-top: auto;
@@ -112,16 +113,17 @@ h2 {
   color: #fff;
   font: inherit;
   font-weight: 650;
-}
-
-.tool button:disabled {
-  cursor: default;
-  opacity: 1;
-}
-
-.availability {
-  margin: 1.25rem 0 0;
   text-align: center;
+  text-decoration: none;
+}
+
+.tool-link:hover {
+  filter: brightness(0.9);
+}
+
+.tool-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
 
 footer {

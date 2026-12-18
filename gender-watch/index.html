@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2ca9fc" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="../assets/lymec-logo.webp" type="image/webp" />
+    <meta
+      name="description"
+      content="Track gender balance and first-time delegate participation at LYMEC Congress. Your session stays in this browser."
+    />
+    <title>LYMEC Gender Watch</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav class="tools-nav" aria-label="Tools navigation">
+        <a href="../">All LYMEC tools</a>
+      </nav>
+      <header class="topbar">
+        <div class="brand-lockup">
+          <img class="official-logo" src="../assets/lymec-logo.webp" alt="LYMEC — European Liberal Youth" />
+          <span class="tool-name">Gender Watch</span>
+        </div>
+        <div class="congress-label">
+          <p class="eyebrow">Congress participation</p>
+          <h1>LYMEC Gender Watch</h1>
+        </div>
+        <button class="icon-button" id="themeButton" type="button" aria-label="Use dark theme" title="Change theme">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
+          </svg>
+        </button>
+      </header>
+
+      <section class="entry-panel" aria-labelledby="entry-heading">
+        <div class="accent-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="section-heading">
+          <div>
+            <p class="step-label">New intervention</p>
+            <h2 id="entry-heading">Who took the floor?</h2>
+          </div>
+          <p class="total-pill"><span id="headerTotal">0</span> recorded</p>
+        </div>
+
+        <div class="entry-options">
+          <label class="first-time-toggle">
+            <input type="checkbox" id="firstTimeCheckbox" />
+            <span class="custom-checkbox" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path d="m5 10 3.1 3.1L15 6.5"></path></svg>
+            </span>
+            <span>
+              <strong>First-time delegate</strong>
+              <small>Apply this to the next entry</small>
+            </span>
+          </label>
+
+          <label class="comment-field">
+            <span>
+              <strong>Comment</strong>
+              <small>Optional · applies to the next entry</small>
+            </span>
+            <input
+              type="text"
+              id="commentInput"
+              maxlength="160"
+              placeholder="Add a short note"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+
+        <div class="gender-actions">
+          <button class="record-button record-man" type="button" data-gender="Man">
+            <span class="record-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <circle cx="16" cy="9" r="5"></circle>
+                <path d="M7.5 27v-5.5A7.5 7.5 0 0 1 15 14h2a7.5 7.5 0 0 1 7.5 7.5V27M12 27v-6M20 27v-6"></path>
+              </svg>
+            </span>
+            <span>
+              <strong>Man</strong>
+              <small>Record one speaker</small>
+            </span>
+            <span class="key-hint" aria-hidden="true">M</span>
+          </button>
+
+          <button class="record-button record-woman" type="button" data-gender="Woman">
+            <span class="record-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <circle cx="16" cy="9" r="5"></circle>
+                <path d="M8 27h16l-3.4-10.1A4.8 4.8 0 0 0 16 14a4.8 4.8 0 0 0-4.6 2.9L8 27ZM16 20v7"></path>
+              </svg>
+            </span>
+            <span>
+              <strong>Woman</strong>
+              <small>Record one speaker</small>
+            </span>
+            <span class="key-hint" aria-hidden="true">W</span>
+          </button>
+
+          <button class="record-button record-other" type="button" data-gender="Other">
+            <span class="record-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <circle cx="16" cy="9" r="5"></circle>
+                <path d="M7.5 27v-5.5A7.5 7.5 0 0 1 15 14h2a7.5 7.5 0 0 1 7.5 7.5V27M11 27v-5M21 27v-5"></path>
+              </svg>
+            </span>
+            <span>
+              <strong>Other</strong>
+              <small>Record one speaker</small>
+            </span>
+            <span class="key-hint" aria-hidden="true">O</span>
+          </button>
+        </div>
+
+        <p class="keyboard-note">Keyboard shortcuts: <kbd>M</kbd> man · <kbd>W</kbd> woman · <kbd>O</kbd> other · <kbd>F</kbd> first-time</p>
+      </section>
+
+      <section class="stats-panel" aria-labelledby="stats-heading">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="step-label">Live overview</p>
+            <h2 id="stats-heading">Participation</h2>
+          </div>
+          <button class="text-button" id="undoButton" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M5 12h8a6 6 0 0 1 6 6"></path></svg>
+            Undo last
+          </button>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card total-card">
+            <p>Total interventions</p>
+            <strong id="totalCount">0</strong>
+            <span id="totalFirstTime">0 first-time delegates</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card-label"><span class="dot dot-man"></span>Men</div>
+            <strong id="manCount">0</strong>
+            <span id="manFirstTime">0 first-time</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card-label"><span class="dot dot-woman"></span>Women</div>
+            <strong id="womanCount">0</strong>
+            <span id="womanFirstTime">0 first-time</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card-label"><span class="dot dot-other"></span>Other</div>
+            <strong id="otherCount">0</strong>
+            <span id="otherFirstTime">0 first-time</span>
+          </article>
+        </div>
+
+        <div class="balance-card">
+          <div class="balance-labels">
+            <span><strong id="manPercent">0%</strong> men</span>
+            <span><strong id="womanPercent">0%</strong> women</span>
+            <span><strong id="otherPercent">0%</strong> other</span>
+          </div>
+          <div class="balance-bar" aria-label="Gender balance">
+            <span class="balance-man" id="manBar"></span>
+            <span class="balance-woman" id="womanBar"></span>
+            <span class="balance-other" id="otherBar"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="history-panel" aria-labelledby="history-heading">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="step-label">Session log</p>
+            <h2 id="history-heading">Recent entries</h2>
+          </div>
+          <button class="text-button" id="exportButton" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+            Export CSV
+          </button>
+        </div>
+
+        <ol class="history-list" id="historyList"></ol>
+        <div class="empty-state" id="emptyState">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 8h22a3 3 0 0 1 3 3v29H10V11a3 3 0 0 1 3-3ZM17 17h14M17 24h14M17 31h8"></path></svg>
+          <p>No entries yet</p>
+          <span>Use one of the buttons above to begin.</span>
+        </div>
+      </section>
+
+      <footer>
+        <p class="save-status" id="storageStatus" data-state="saved" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="storageStatusText">Saved in this browser - export CSV for a separate backup</span>
+        </p>
+        <button class="danger-button" id="resetButton" type="button" disabled>Reset session</button>
+      </footer>
+    </main>
+
+    <noscript><p class="app-shell">Please enable JavaScript to use Gender Watch.</p></noscript>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="resetDialog">
+      <form method="dialog">
+        <div class="dialog-icon" aria-hidden="true">!</div>
+        <h2>Reset this session?</h2>
+        <p>This will permanently remove every recorded intervention from this browser.</p>
+        <div class="dialog-actions">
+          <button class="secondary-button" value="cancel">Cancel</button>
+          <button class="confirm-reset-button" id="confirmResetButton" value="confirm">Reset everything</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

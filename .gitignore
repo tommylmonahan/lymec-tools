@@ -1,0 +1,6 @@
+.qa/
+.venv/
+__pycache__/
+test-results/
+*.log
+.DS_Store
